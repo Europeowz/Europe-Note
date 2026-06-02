@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 协同编程：大二学生的效率实验 — Europe Note</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Europe <span>Note</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">文章</a></li>
+      <li><a href="../index.html#about">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<article class="article-container">
+  <header class="article-header">
+    <div class="article-meta">
+      <span>2025年4月</span>
+      <span>思考</span>
+      <span>AI · 方法</span>
+    </div>
+    <h1 class="article-h1">AI 协同编程：大二学生的效率实验</h1>
+    <p class="article-subtitle">一年做了五个项目靠的不是我多厉害，而是我和 AI 搭了一套有效的工作流。这篇文章聊聊：什么该交给 AI，什么必须自己上。</p>
+  </header>
+
+  <div class="article-body">
+
+    <p class="lead">我是一个普通的大二学生。Java 课上学的那些——多线程、集合框架、文件 I/O——我都能独立写。但要我从零搭一个 FastAPI 后端或者 Next.js 前端，我做不到。听起来矛盾？这就是 AI 时代的新现实。</p>
+
+    <h2>我到底会不会这些技术</h2>
+    <p>先诚实交代。我的项目里出现了这些技术栈：FastAPI、Next.js、Tailwind CSS、Node.js、ECharts、Swing GUI。但如果面试官让我手写一个 JWT 中间件或者 Tailwind 响应式布局——<strong>我写不出来</strong>。</p>
+    <p>这些项目的代码，大部分是 AI 生成的。但这是否意味着这些项目不算我的成果？我花了一个学期的时间想这个问题，答案是：<strong>算，但算法不一样了</strong>。</p>
+
+    <div class="note-block">
+      <div class="note-label">核心观点</div>
+      <p>在 AI 时代，编程能力的内涵在变化。过去是「我能写多少行代码」，现在是「我能把一个模糊的需求变成一个能跑的软件」。后者包含写代码，但远远不止写代码。</p>
+    </div>
+
+    <h2>AI 写代码，我做什么</h2>
+    <p>每次开始一个新项目，我的工作流程大致是：</p>
+    <ol>
+      <li><strong>需求分析</strong>——这个软件到底要解决什么问题？用户是谁？功能边界在哪里？（这一步 AI 帮不了，因为它不了解我要什么）</li>
+      <li><strong>架构设计</strong>——用什么技术栈？数据库几张表？前后端怎么通信？接口长什么样？（AI 能提供建议，但决策是我做的）</li>
+      <li><strong>让 AI 生成代码</strong>——把一个清晰的模块描述喂给 AI，它输出实现</li>
+      <li><strong>阅读+理解+调试</strong>——这是我花时间最多的环节。AI 生成的代码有 bug，有逻辑漏洞，有不合理的设计选择。我要读懂它、修好它、确保它符合我的设计意图</li>
+      <li><strong>集成测试</strong>——把各个模块拼起来，端到端验证（AI 在这里经常搞不清楚模块间的依赖关系）</li>
+    </ol>
+
+    <p>你会发现，<strong>第 1、2、4、5 步都是我在做，AI 只负责第 3 步</strong>。而第 4 步在理解代码的过程中，我学到的比手写代码还多——因为我要判断「这段代码对不对」，就必须理解它在做什么。</p>
+
+    <div class="pull-quote">AI 帮我跳过了打字，但没有帮我跳过理解。</div>
+
+    <h2>什么该自己写，什么该交给 AI</h2>
+    <p>经过四个项目的实践，我总结了一个简单的判断标准：</p>
+    <ul>
+      <li><strong>自己写</strong>：核心业务逻辑、数据库设计、接口定义、调试——这些是你对系统的理解，不能外包</li>
+      <li><strong>AI 辅助</strong>：样板代码（CRUD 模板）、UI 布局（Tailwind class 组合）、配置文件、重复性代码——这些是体力活，AI 比你快一百倍</li>
+      <li><strong>先自己尝试再求助 AI</strong>：你学过的技术栈（对我来说是 Java 和 C）。先用自己会的写，卡住了再用 AI——这是最好的学习节奏</li>
+    </ul>
+
+    <p>举个例子：FreshStoreSystem 的数据库建表 SQL，我手动写了前两张表，确认语法和理解都对，后面四张表才交给 AI 生成。Swing GUI 的界面代码我完全没手写——因为我对 Swing 没有学习计划，只是需要它能显示。</p>
+
+    <h2>这种模式有未来吗</h2>
+    <p>我的判断是：<strong>AI 辅助编程不是捷径，是新常态</strong>。就像没人再手写汇编了，未来也没人会在「手写 CRUD 模板」这件事上花时间。</p>
+    <p>但这不意味着基础不重要。恰恰相反——越是能清晰描述需求、理解代码逻辑、定位 bug 的人，AI 工具用起来效率越高。如果连「这段代码在做什么」都看不出来，AI 生成的代码只会越改越乱。</p>
+
+    <h2>给同輩的建议</h2>
+    <p>如果你也是大二大三、也用 AI 写项目，我的建议是：</p>
+    <ol>
+      <li><strong>打好基础</strong>——至少一门语言能独立写中等规模程序，知道内存、线程、网络是怎么回事</li>
+      <li><strong>用 AI 做你做不到的事</strong>——学 React 时让 AI 帮你写组件，而不是帮你写 for 循环</li>
+      <li><strong>对 AI 生成的代码保持质疑</strong>——运行前先读一遍，问自己「为什么这么写」</li>
+      <li><strong>记录你的思考</strong>——这个博客就是干这个的</li>
+    </ol>
+
+    <div class="section-divider">···</div>
+
+    <p style="font-size:var(--text-sm);color:var(--mute);">如果你也在思考怎么平衡「学基础」和「用 AI」，欢迎交流。</p>
+
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="../index.html">← 返回文章列表</a>
+  </div>
+</footer>
+
+</body>
+</html>
