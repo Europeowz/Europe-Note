@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从 C 到 Java：我的语言切换之路 — Europe Note</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Europe <span>Note</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">文章</a></li>
+      <li><a href="../index.html#about">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<article class="article-container">
+  <header class="article-header">
+    <div class="article-meta">
+      <span>2025年3月</span>
+      <span>学习笔记</span>
+      <span>C · Java</span>
+    </div>
+    <h1 class="article-h1">从 C 到 Java：我的语言切换之路</h1>
+    <p class="article-subtitle">从 C 语言的指针和 malloc 出发，走进 Java 的面向对象世界。两种语言教的不是语法，是对计算机的两种理解方式。</p>
+  </header>
+
+  <div class="article-body">
+
+    <p class="lead">我入门的第一门语言是 C。大一上学期，在 Dev-C++ 里写了第一个 printf("Hello World")。那时候觉得指针、malloc、free 就是编程的全部——直到遇见 Java。</p>
+
+    <h2>C 语言给了我什么</h2>
+    <p>C 语言教会我的不是语法，是<strong>计算机怎么工作的</strong>。</p>
+    <ul>
+      <li><strong>指针</strong>让我理解内存地址。一个 int 占 4 个字节，一个指针存的是这 4 个字节起始位置的编号。这个认识后面学 Java 的引用类型时直接就能对上</li>
+      <li><strong>malloc/free</strong>让我理解内存管理。你申请了内存就得还回去，忘了还就是内存泄漏。Java 有 GC，但知道 GC 帮你做了什么，比不知道要好</li>
+      <li><strong>数组与指针的关系</strong>——<code>a[i]</code> 就是 <code>*(a+i)</code>，这个等价关系让我对「数据结构」有了最底层的直觉</li>
+    </ul>
+
+    <p>大一做的那些 C 语言练习题——<strong>矩阵运算、字符串比较、12进制转换器、文件读写</strong>——看起来简单，但每一个都在巩固对内存和算法的理解。</p>
+
+    <div class="note-block">
+      <div class="note-label">蓝桥杯经验</div>
+      <p>第十六届蓝桥杯天津赛区 C/C++ 组三等奖。比赛时最大的收获不是名次，而是发现「别人写代码比你快」。这逼着我去优化自己的算法思维——不是多学几个 API，是把时间复杂度从 O(n²) 降到 O(n log n)。</p>
+    </div>
+
+    <h2>Java：换一种方式思考</h2>
+    <p>大二开始学 Java，第一个反应是：「没有指针？那我怎么操作内存？」后来才明白，<strong>Java 不是没有指针，是让指针变成了引用，并且不让你直接修改它</strong>。</p>
+
+    <p>最大的思维转变是从<strong>面向过程</strong>到<strong>面向对象</strong>：</p>
+    <ul>
+      <li>C 语言里，我写一个函数处理一个数组，数据和操作是分开的</li>
+      <li>Java 里，我把数据和方法打包成一个类——Product 有自己的字段（name、price）也有自己的行为（updateStock、isLowStock）</li>
+    </ul>
+
+    <pre><code>// C 语言的思维方式
+struct Product { char name[50]; double price; int stock; };
+void updateStock(struct Product* p, int delta) {
+    p->stock += delta;
+}
+
+// Java 的思维方式
+class Product {
+    String name;
+    double price;
+    int stock;
+    void updateStock(int delta) { this.stock += delta; }
+    boolean isLowStock() { return this.stock < 10; }
+}</code></pre>
+
+    <p>一开始觉得「这个类就多了一个 isLowStock() 方法，值得吗？」后来当系统大了，几十个实体类、几百个方法，才发现<strong>封装的价值不在单个类，而在你能清楚地知道「这个功能属于谁」</strong>。</p>
+
+    <h2>抽象类与多线程：Java 真正厉害的地方</h2>
+    <p>学到了两个让我对 Java 真正服气的特性。</p>
+
+    <p><strong>抽象类与多态</strong>——我写了一个 AbstractOps 抽象类，定义了三个方法签名。然后让 ArithmeticOps（数学运算）、StatOps（统计分析）、SafeOps（安全检查）分别实现。同一个引用、同一行代码、调出完全不同的行为——这就是多态。C 语言里要实现这个，得用函数指针数组，写起来费劲、读起来更难。</p>
+
+    <p><strong>多线程与同步</strong>——用 synchronized、wait()、notifyAll() 写了一个餐厅模拟：厨师等顾客点菜、顾客等厨师上菜，两个线程协作。这让我第一次理解了「竞态条件」和「死锁」不是抽象概念——代码写错一行，程序就卡住不动。</p>
+
+    <div class="pull-quote">理解线程就像理解人生——有些事情必须排队做，有些事情一起做会打架，有些事情做完了要通知做下一件的人。</div>
+
+    <h2>两种语言的互补</h2>
+    <p>我现在觉得，<strong>先学 C 再学 Java 是一个非常合理的路径</strong>：</p>
+    <ul>
+      <li>C 告诉你底层在发生什么（内存、指针、栈和堆）</li>
+      <li>Java 告诉你工程上怎么组织代码（类、继承、接口、设计模式）</li>
+      <li>C 让你对任何语言都保持敬畏——因为你知道那些语法糖下面藏着什么</li>
+      <li>Java 让你能快速构建实际应用——不用从零造每个轮子</li>
+    </ul>
+
+    <p>我现在独立写代码能到什么水平？Java 的面向对象、多线程、文件 I/O 和 JDBC 基本操作——<strong>能独立完成。但如果要写一个完整的 Spring Boot 应用，我还是需要 AI 的帮助</strong>。这是下一个阶段的目标。</p>
+
+    <div class="section-divider">···</div>
+
+    <p style="font-size:var(--text-sm);color:var(--mute);">学语言不是目的，能用它做出东西才是。下一篇：我做第一个项目的故事。</p>
+
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="../index.html">← 返回文章列表</a>
+  </div>
+</footer>
+
+</body>
+</html>
