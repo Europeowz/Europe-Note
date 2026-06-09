@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f1a"/><stop offset="100%" stop-color="#0f0a1a"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <rect x="40" y="30" width="520" height="340" rx="8" fill="rgba(15,20,30,0.5)" stroke="rgba(100,200,150,0.06)" stroke-width="1"/>
+  <rect x="55" y="45" width="490" height="15" rx="3" fill="rgba(100,200,150,0.03)"/>
+  <circle cx="65" cy="52" r="3" fill="rgba(255,80,80,0.15)"/>
+  <circle cx="78" cy="52" r="3" fill="rgba(255,200,50,0.15)"/>
+  <circle cx="91" cy="52" r="3" fill="rgba(50,200,100,0.15)"/>
+  <text x="55" y="90" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.05)">import { Blog } from "./components";</text>
+  <text x="55" y="110" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.04)">import { Game } from "./games";</text>
+  <text x="55" y="130" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.04)">import { Project } from "./projects";</text>
+  <text x="55" y="155" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">const App = () => {</text>
+  <text x="75" y="175" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">return (</text>
+  <text x="95" y="195" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">&lt;main className="blog"&gt;</text>
+  <text x="115" y="215" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.04)">&lt;Hero /&gt;</text>
+  <text x="115" y="235" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.04)">&lt;Projects /&gt;</text>
+  <text x="115" y="255" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.04)">&lt;Games /&gt;</text>
+  <text x="95" y="275" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">&lt;/main&gt;</text>
+  <text x="75" y="295" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">);</text>
+  <text x="55" y="315" font-family="monospace" font-size="11" fill="rgba(100,200,150,0.03)">};</text>
+  <!-- Cursor blink -->
+  <rect x="55" y="325" width="6" height="12" rx="1" fill="rgba(100,200,150,0.08)"/>
+</svg>
